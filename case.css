@@ -159,7 +159,7 @@ body.b-forma{--bigbg:#30332D;--bigfg:#F1EDE3}
 /* DISTORSIÓN — ruido: condensada, bandas cromáticas, repetición */
 .b-distorsion .cword{font-size:clamp(52px,7.4vw,124px);line-height:.85}
 .b-distorsion .chero-id{position:relative;overflow:hidden}
-.b-distorsion .chero-id::after{content:"";position:absolute;left:-10%;right:-10%;bottom:18%;height:14px;background:#E34E9A;transform:rotate(-4deg)}
+.b-distorsion .chero-id::after{content:"";position:absolute;left:-10%;right:-10%;bottom:6%;height:14px;background:#E34E9A;transform:rotate(-4deg)}
 .b-distorsion .chero-media img{filter:grayscale(1) contrast(1.15)}
 body.b-distorsion{--bigbg:#E8FB3C;--bigfg:#261B43}
 .b-distorsion .cbig{position:relative;overflow:hidden}

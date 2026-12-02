@@ -49,7 +49,7 @@
   @keyframes progress{to{transform:scaleX(1)}}
 }
 .js .cword .ch{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 800ms var(--ease-out),opacity 500ms var(--ease-out);transition-delay:var(--d,0ms)}
-.js .cword{overflow:hidden;padding-bottom:.04em;white-space:nowrap}
+.js .cword{overflow:hidden;padding:.16em 0 .04em;margin-top:-.16em;white-space:nowrap}
 .js .chero.is-in .cword .ch{transform:none;opacity:1}
 .js .ciso{opacity:0;transform:scale(.92) rotate(-8deg);transition:opacity 700ms var(--ease-out),transform 900ms var(--ease-out)}
 .js .chero.is-in .ciso{opacity:1;transform:none}
