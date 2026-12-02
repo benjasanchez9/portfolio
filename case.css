@@ -172,3 +172,6 @@ body.b-distorsion{--bigbg:#E8FB3C;--bigfg:#261B43}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cnext b{transition:none}}
 @media(max-width:860px){.b-flux .chero-media img,.b-axis .chero-media img{object-fit:contain}}
 .cbig{overflow:hidden}
+.cstory{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cstory .ci p{font-size:16px;line-height:1.6}
+@media(max-width:860px){.cstory{grid-template-columns:1fr}.cstory .ci{border-left:0;padding-left:var(--pad)}.cstory .ci+.ci{border-top:1px solid var(--line)}.b-axis .cstory .ci,.b-flux .cstory .ci{padding:24px}}

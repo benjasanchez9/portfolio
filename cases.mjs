@@ -1,3 +1,4 @@
+import { story } from "./story.mjs";
 // Páginas de caso con la identidad de cada marca (según sus brand books del Figma)
 export const brands = {
   axis: {
@@ -82,16 +83,15 @@ export function casePage(p, next, head, typeName) {
 </section>
 
 <section class="cintro" data-stagger="90">
-  <span class="cmono">${p.category} · Proyecto conceptual · 2026</span>
+  <span class="cmono">${p.category} · 2026</span>
   <h2 class="cdisplay">${p.title}</h2>
   <p>${p.lead}</p>
 </section>
 
-<section class="cinfo" data-stagger="80">
-  <div class="ci"><span class="cmono">Ficha / 2026</span><p>Proyecto conceptual · Sin cliente real<br>${p.disciplines}</p></div>
-  <div class="ci"><span class="cmono">Desafío</span><p>${p.challenge}</p></div>
-  <div class="ci"><span class="cmono">Propuesta</span><p>${p.proposal}</p></div>
-  <div class="ci"><span class="cmono">Contexto</span><p>${p.context}</p></div>
+<section class="cinfo cstory" data-stagger="90">
+  <div class="ci"><span class="cmono">01 / La necesidad</span><p>${story[p.slug].need}</p></div>
+  <div class="ci"><span class="cmono">02 / El estudio</span><p>${story[p.slug].study}</p></div>
+  <div class="ci"><span class="cmono">03 / La solución</span><p>${story[p.slug].solution}</p></div>
 </section>
 
 <section class="cbig"><p class="cdisplay">${b.big[0]}<br><span>${b.big[1]}</span></p></section>
@@ -108,7 +108,7 @@ export function casePage(p, next, head, typeName) {
   <div><span class="cmono">Decisiones de diseño</span><ol>${p.decisions.map((d, k) => `<li><span class="cmono">0${k + 1}</span>${d}</li>`).join("")}</ol></div>
   <div class="cdec-r">
     ${p.flow ? `<span class="cmono">Recorrido principal</span><div class="cflow">${p.flow.map((f, k) => `<div><span class="cmono">0${k + 1}</span>${f}</div>`).join("")}</div>` : ""}
-    <span class="cmono">Solución / entrega</span><p>${p.delivery}</p>
+    <span class="cmono">Disciplinas</span><p>${p.disciplines}</p>
   </div>
 </section>
 
@@ -116,7 +116,7 @@ export function casePage(p, next, head, typeName) {
 
 <section class="cslog" data-stagger="110">${b.slogans.map((s) => `<p class="cdisplay">${s}</p>`).join("")}</section>
 
-<section class="cres" data-reveal><span class="cmono">Resultado / estado real</span><p>${p.result}</p><span class="cmono cnote">${p.note} · Exploración con asistencia de IA</span></section>
+<section class="cres" data-reveal><span class="cmono">Entregables</span><p>${story[p.slug].outcome}</p></section>
 
 <a class="cnext" href="${next.slug}.html"><span class="cmono">Siguiente proyecto</span><b>${next.name} →</b></a>
 <footer class="cfoot cmono"><a href="../">B. / Portfolio 2026</a><span>Diseño gráfico + UX/UI · Montevideo</span></footer>

@@ -25,7 +25,7 @@ export const projects = [
       "Un responsable de operaciones necesita detectar faltantes y priorizar tareas sin perderse entre módulos.",
     proposal: "Navegación modular, indicadores accionables, alertas con severidad y filtros contextuales.",
     context:
-      "Herramienta conceptual de gestión empresarial para unificar operaciones, inventario y ventas. El dashboard prioriza decisiones y tareas pendientes.",
+      "Herramienta de gestión empresarial para unificar operaciones, inventario y ventas. El dashboard prioriza decisiones y tareas pendientes.",
     mark: "Cuatro módulos convergen alrededor de un eje central. La marca representa un ecosistema coordinado, adaptable y preciso.",
     palette: ["#171B30", "#EFF1FA", "#7768FF", "#2A314A"],
     type: { name: "Inter / Extra Bold + IBM Plex Mono", family: "'Inter', sans-serif", weight: 800 },
@@ -52,7 +52,7 @@ export const projects = [
     disciplines: "Branding · Dirección de arte · Diseño gráfico",
     challengeShort: "Diferenciar una marca de moda urbana sin recurrir a códigos visuales genéricos.",
     challenge:
-      "Crear una marca conceptual de moda técnica que se distinga sin depender de una estética de tendencia genérica.",
+      "Crear una marca de moda técnica que se distinga sin depender de una estética de tendencia genérica.",
     proposal: "Una gramática industrial: alto contraste, numeración, composición modular y acento ácido.",
     context:
       "Una identidad para indumentaria independiente que rechaza la uniformidad. El sistema traduce la tensión entre anonimato e individualidad en tipografía, etiquetas y piezas de campaña.",
@@ -106,7 +106,7 @@ export const projects = [
     category: "Art direction / Packaging",
     sector: "EAU DE PARFUM / 50 ML",
     title: "Una fragancia hecha identidad visual.",
-    lead: "Identidad sensorial y packaging para una fragancia conceptual de autor.",
+    lead: "Identidad sensorial y packaging para una fragancia de autor.",
     tagline: "LA BELLEZA DE LO INVISIBLE.",
     disciplines: "Branding · Dirección de arte · Packaging",
     challengeShort: "Expresar una experiencia olfativa a través de una identidad visual.",
@@ -140,10 +140,10 @@ export const projects = [
     disciplines: "Identidad · Diseño web · Editorial",
     challengeShort: "Convertir un catálogo de proyectos en una experiencia clara y memorable.",
     challenge:
-      "Convertir un catálogo conceptual de arquitectura en una experiencia que permita entender las obras y contactar al estudio.",
+      "Convertir un catálogo de arquitectura en una experiencia que permita entender las obras y contactar al estudio.",
     proposal: "Retícula arquitectónica, navegación por categorías y fichas centradas en contexto y materiales.",
     context:
-      "Experiencia editorial para un estudio de arquitectura conceptual. La composición respira y privilegia la materialidad, las proporciones y las historias de cada espacio.",
+      "Experiencia editorial para un estudio de arquitectura. La composición respira y privilegia la materialidad, las proporciones y las historias de cada espacio.",
     mark: "Dos planos desplazados generan un portal en negativo. El isotipo traduce el umbral, la geometría y la relación interior–exterior.",
     palette: ["#30332D", "#F1EDE3", "#BA5A3D", "#C8C1B1"],
     type: { name: "Space Grotesk / Medium + IBM Plex Mono", family: "'Space Grotesk', sans-serif", weight: 500 },
@@ -170,10 +170,10 @@ export const projects = [
     disciplines: "Diseño gráfico · Dirección de arte",
     challengeShort: "Crear una identidad cambiante pero reconocible en múltiples formatos.",
     challenge:
-      "Crear una identidad reconocible para un evento ficticio de música experimental con piezas de formatos muy distintos.",
+      "Crear una identidad reconocible para un evento de música experimental con piezas de formatos muy distintos.",
     proposal: "Tipografía a gran escala, bandas cromáticas, repeticiones y contrastes de ritmo.",
     context:
-      "Identidad conceptual para un ciclo de música experimental. Una retícula que se fragmenta para amplificar el carácter colectivo y enérgico del evento.",
+      "Identidad para un ciclo de música experimental. Una retícula que se fragmenta para amplificar el carácter colectivo y enérgico del evento.",
     mark: "Una D fragmentada por una onda concentra interferencia y ritmo. La marca puede repetirse, cortarse o cambiar de escala sin perder reconocimiento.",
     palette: ["#261B43", "#F7F4EC", "#E8FB3C", "#E34E9A"],
     type: { name: "Oswald / Bold + IBM Plex Mono", family: "'Oswald', sans-serif", weight: 700 },

@@ -85,11 +85,9 @@ const home = `${head(site.title, site.description, "")}<body>
 <section class="work" id="proyectos">
   <div class="row-head" data-reveal><h2>Proyectos seleccionados</h2></div>
   <div class="prep" data-reveal>
-    <span class="mono muted">PROYECTOS PRIORITARIOS / CASOS EN PREPARACIÓN</span>
+    <span class="mono muted">PRÓXIMOS CASOS</span>
     <div class="prep-grid"><div><b>KROMA</b><span>Identidad y dirección creativa</span></div><div><b>Phone Haus</b><span>Alcance UX y comercio digital</span></div></div>
-    <span class="mono muted">PENDIENTE INCORPORAR EVIDENCIA ORIGINAL</span>
   </div>
-  <span class="mono muted sub">EXPLORACIONES CONCEPTUALES</span>
   <div class="grid" data-stagger="70">${projects.map(card).join("")}</div>
 </section>
 
@@ -100,8 +98,7 @@ const home = `${head(site.title, site.description, "")}<body>
 
 <section class="about" id="sobre-mi">
   <div data-reveal><span class="mono muted">SOBRE MÍ / DISEÑO + NEGOCIO</span><h2>Entender antes<br>de diseñar.</h2></div>
-  <div data-reveal style="--d:120ms"><p>Combino mi experiencia comercial en software B2B con una práctica de diseño gráfico y UX/UI. Me interesa transformar necesidades de negocio en identidades visuales claras, sistemas gráficos coherentes y experiencias digitales que sean comprensibles, útiles y tengan carácter propio.</p>
-  <span class="mono muted">PROYECTOS CONCEPTUALES DESARROLLADOS CON ASISTENCIA DE IA.</span></div>
+  <div data-reveal style="--d:120ms"><p>Combino mi experiencia comercial en software B2B con una práctica de diseño gráfico y UX/UI. Me interesa transformar necesidades de negocio en identidades visuales claras, sistemas gráficos coherentes y experiencias digitales que sean comprensibles, útiles y tengan carácter propio.</p></div>
 </section>
 
 <section class="contact" id="contacto">
