@@ -175,3 +175,23 @@ body.b-distorsion{--bigbg:#E8FB3C;--bigfg:#261B43}
 .cstory{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cstory .ci p{font-size:16px;line-height:1.6}
 @media(max-width:860px){.cstory{grid-template-columns:1fr}.cstory .ci{border-left:0;padding-left:var(--pad)}.cstory .ci+.ci{border-top:1px solid var(--line)}.b-axis .cstory .ci,.b-flux .cstory .ci{padding:24px}}
+
+/* Aplicaciones: redes y cartelería */
+.capp{padding:clamp(48px,7vw,96px) var(--pad);border-top:1px solid var(--line);display:grid;gap:clamp(14px,1.6vw,20px)}
+.capp-h{display:grid;gap:12px;margin-bottom:clamp(8px,2vw,24px)}
+.capp-h .cmono{color:var(--acc)}
+.capp-h h2{font-size:clamp(36px,5.4vw,80px)}
+.capp-h p{font-size:16px;opacity:.75;max-width:60ch}
+.capp-l{margin-top:clamp(18px,3vw,36px);opacity:.6}
+.capp-g{display:grid;gap:clamp(10px,1.4vw,16px);align-items:start}
+.capp-g figure{overflow:hidden;border-radius:var(--r);background:var(--alt);margin:0}
+.capp-g img{width:100%;height:auto;display:block}
+.capp-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.capp-3 img{aspect-ratio:2/3;object-fit:cover}
+.capp-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.capp-1{grid-template-columns:1fr}
+.capp-g figcaption{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;opacity:.7;background:var(--bg)}
+.capp-flat figure{aspect-ratio:3/4;display:flex;flex-direction:column}
+.capp-flat figure img{flex:1;min-height:0;object-fit:contain;padding:clamp(10px,1.6vw,22px)}
+@media(max-width:860px){.capp-3{grid-template-columns:1fr 1fr}.capp-4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.capp-3{grid-template-columns:1fr}}

@@ -18,6 +18,7 @@ export const brands = {
     heroImg: "vanta-campaign", heroFit: "cover", heroPos: "center 30%",
     big: ["Not made", "to fit."], slogans: ["Uniform for the undefined.", "Identity is not a uniform.", "Dress outside the system."],
     gallery: [["vanta-brandbook"], ["vanta-applications"], ["vanta-campaign", "vanta-mockup"]],
+    apps: "Del feed a la calle.",
   },
   flux: {
     bg: "#F4F9F3", fg: "#163B36", acc: "#A8E6C8", alt: "#D9E9DC", light: "#F4F9F3", dark: "#163B36",
@@ -45,6 +46,7 @@ export const brands = {
     heroImg: "forma-campaign", heroFit: "cover", heroPos: "center 60%",
     big: ["Espacios para", "habitar."], slogans: ["La luz también es material.", "Habitar el vacío.", "Materia, luz y el acto de habitar."],
     gallery: [["forma-brandbook"], ["forma-applications"]],
+    apps: "Del feed al espacio.",
   },
   distorsion: {
     bg: "#261B43", fg: "#F7F4EC", acc: "#E8FB3C", alt: "#E34E9A", light: "#F7F4EC", dark: "#261B43",
@@ -54,6 +56,7 @@ export const brands = {
     heroImg: "distorsion-campaign", heroFit: "cover", heroPos: "center 45%",
     big: ["Noise is", "not a crime."], slogans: ["El ruido también es lenguaje.", "3 actos. 1 frecuencia.", "Subí el volumen."],
     gallery: [["distorsion-brandbook"], ["distorsion-applications"]],
+    apps: "Del feed a la puerta.",
   },
 };
 
@@ -61,6 +64,19 @@ export const caseFonts =
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;800&family=Bodoni+Moda:ital,wght@0,400;1,400&family=Oswald:wght@400;700&display=swap";
 
 const esc = (s) => s;
+
+function appsSection(p, b) {
+  const f = (k, cap) => `<figure data-reveal="clip"><img src="../img/${p.slug}-${k}.webp" alt="${p.name} — ${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
+  return `<section class="capp">
+  <div class="capp-h" data-stagger="90"><span class="cmono">Aplicaciones / Redes sociales + cartelería</span><h2 class="cdisplay">${b.apps}</h2><p>El sistema llevado a Instagram (post, carrusel y stories), LinkedIn, afiche 50×70 y roll-up para punto de venta.</p></div>
+  <div class="capp-g capp-3">${f("mock-story", "Instagram Story")}${f("mock-poster", "Afiche 50×70")}${f("mock-pos", "Roll-up punto de venta")}</div>
+  <span class="cmono capp-l">Instagram — post + carrusel</span>
+  <div class="capp-g capp-4">${f("ig-post", "Post 4:5")}${f("carousel-1", "Carrusel 01")}${f("carousel-2", "Carrusel 02")}${f("carousel-3", "Carrusel 03")}</div>
+  <span class="cmono capp-l">LinkedIn + piezas planas</span>
+  <div class="capp-g capp-1">${f("linkedin-banner", "LinkedIn — banner de página")}</div>
+  <div class="capp-g capp-4 capp-flat">${f("linkedin-post", "LinkedIn — post 1:1")}${f("story", "Story — diseño")}${f("poster", "Afiche — diseño")}${f("pos", "Roll-up — diseño")}</div>
+</section>`;
+}
 
 export function casePage(p, next, head, typeName) {
   const b = brands[p.slug];
@@ -113,6 +129,8 @@ export function casePage(p, next, head, typeName) {
 </section>
 
 <section class="cgal">${gal}</section>
+
+${b.apps ? appsSection(p, b) : ""}
 
 <section class="cslog" data-stagger="110">${b.slogans.map((s) => `<p class="cdisplay">${s}</p>`).join("")}</section>
 
