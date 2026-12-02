@@ -7,6 +7,7 @@ const OUT = ROOT + "dist/";
 mkdirSync(OUT + "proyectos", { recursive: true });
 copyFileSync(ROOT + "styles.css", OUT + "styles.css");
 copyFileSync(ROOT + "case.css", OUT + "case.css");
+for (const f of ["motion.css","motion.js"]) copyFileSync(ROOT + f, OUT + f);
 cpSync(ROOT + "img", OUT + "img", { recursive: true });
 
 // Datos visuales tomados del Figma (PORTFOLIO V3 / WEB)
@@ -42,13 +43,14 @@ const head = (title, desc, root) => `<!DOCTYPE html><html lang="es"><head>
 <meta property="og:image" content="${root}img/vanta-campaign.webp"><meta name="theme-color" content="#111112">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111112'/%3E%3Ctext x='12' y='46' font-family='Arial' font-weight='700' font-size='40' fill='%23EFEEE8'%3EB.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="${FONTS}" rel="stylesheet"><link rel="stylesheet" href="${root}styles.css"></head>`;
+<link href="${FONTS}" rel="stylesheet"><link rel="stylesheet" href="${root}styles.css"><link rel="stylesheet" href="${root}motion.css"><script>document.documentElement.classList.add("js")</script></head>`;
 
 const nav = (root, right) => `<header class="nav"><a class="logo" href="${root}">B.</a>
 ${right ? `<span class="mono nav-right">${right}</span>` : `<button class="menu-btn mono" aria-expanded="false" aria-controls="menu">MENÚ</button>
 <nav id="menu"><a href="${root}#proyectos">Proyectos</a><a href="${root}#servicios">Servicios</a><a href="${root}#sobre-mi">Sobre mí</a><a href="${root}#contacto">Contacto</a></nav>`}</header>`;
 
 const foot = `<footer class="foot mono">B. / PORTFOLIO 2026</footer>
+<script src="/motion.js" defer></script>
 <script>const b=document.querySelector('.menu-btn'),n=document.getElementById('menu');if(b){b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'CERRAR':'MENÚ'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.textContent='MENÚ'}))}</script>
 </body></html>`;
 
@@ -67,10 +69,10 @@ const home = `${head(site.title, site.description, "")}<body>
 <div class="wrap">${nav("")}
 <section class="hero">
   <div class="hero-text">
-    <span class="mono muted">DISEÑO GRÁFICO + UX/UI / MONTEVIDEO</span>
-    <h1>Diseño visual para marcas y productos digitales.</h1>
-    <p>Identidad visual y UX/UI con criterio de negocio.<br>Para marcas, empresas, agencias y equipos de producto.</p>
-    <div class="cta"><a class="btn btn-acc" href="#proyectos">Ver proyectos</a><a class="link" href="#contacto">Hablemos</a></div>
+    <span class="mono muted" data-reveal>DISEÑO GRÁFICO + UX/UI / MONTEVIDEO</span>
+    <h1 class="lines"><span class="line"><span>Diseño visual</span></span><span class="line"><span>para marcas y</span></span><span class="line"><span>productos digitales.</span></span></h1>
+    <p data-reveal style="--d:350ms">Identidad visual y UX/UI con criterio de negocio.<br>Para marcas, empresas, agencias y equipos de producto.</p>
+    <div class="cta" data-reveal style="--d:450ms"><a class="btn btn-acc" href="#proyectos">Ver proyectos</a><a class="link" href="#contacto">Hablemos</a></div>
   </div>
   <div class="hero-collage">
     <div class="c1">${img("", "vanta-campaign", "VANTA — campaña", "", false)}</div>
@@ -78,31 +80,32 @@ const home = `${head(site.title, site.description, "")}<body>
     <div class="c3">${img("", "forma-campaign", "FORMA — Casa Umbral", "", false)}</div>
   </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">${(() => { const items = ["Identidad visual","Branding","UX/UI","Diseño web","Dirección de arte","AXIS","VANTA","FLUX","NOIR/27","FORMA","DISTORSIÓN"]; const row = items.map((t) => `<span>${t}</span><span class="dot">/</span>`).join(""); return row + row; })()}</div></div>
 
 <section class="work" id="proyectos">
-  <div class="row-head"><h2>Proyectos seleccionados</h2><span class="mono muted">EXPLORACIONES CONCEPTUALES</span></div>
-  <div class="prep">
+  <div class="row-head" data-reveal><h2>Proyectos seleccionados</h2></div>
+  <div class="prep" data-reveal>
     <span class="mono muted">PROYECTOS PRIORITARIOS / CASOS EN PREPARACIÓN</span>
     <div class="prep-grid"><div><b>KROMA</b><span>Identidad y dirección creativa</span></div><div><b>Phone Haus</b><span>Alcance UX y comercio digital</span></div></div>
     <span class="mono muted">PENDIENTE INCORPORAR EVIDENCIA ORIGINAL</span>
   </div>
   <span class="mono muted sub">EXPLORACIONES CONCEPTUALES</span>
-  <div class="grid">${projects.map(card).join("")}</div>
+  <div class="grid" data-stagger="70">${projects.map(card).join("")}</div>
 </section>
 
 <section class="services" id="servicios">
-  <h2>Servicios de diseño</h2>
-  <ul><li>Identidad visual y branding</li><li>UX/UI y producto digital</li><li>Diseño web y dirección de arte</li></ul>
+  <h2 data-reveal>Servicios de diseño</h2>
+  <ul data-reveal style="--d:120ms"><li>Identidad visual y branding</li><li>UX/UI y producto digital</li><li>Diseño web y dirección de arte</li></ul>
 </section>
 
 <section class="about" id="sobre-mi">
-  <div><span class="mono muted">SOBRE MÍ / DISEÑO + NEGOCIO</span><h2>Entender antes<br>de diseñar.</h2></div>
-  <div><p>Combino mi experiencia comercial en software B2B con una práctica de diseño gráfico y UX/UI. Me interesa transformar necesidades de negocio en identidades visuales claras, sistemas gráficos coherentes y experiencias digitales que sean comprensibles, útiles y tengan carácter propio.</p>
+  <div data-reveal><span class="mono muted">SOBRE MÍ / DISEÑO + NEGOCIO</span><h2>Entender antes<br>de diseñar.</h2></div>
+  <div data-reveal style="--d:120ms"><p>Combino mi experiencia comercial en software B2B con una práctica de diseño gráfico y UX/UI. Me interesa transformar necesidades de negocio en identidades visuales claras, sistemas gráficos coherentes y experiencias digitales que sean comprensibles, útiles y tengan carácter propio.</p>
   <span class="mono muted">PROYECTOS CONCEPTUALES DESARROLLADOS CON ASISTENCIA DE IA.</span></div>
 </section>
 
 <section class="contact" id="contacto">
-  <h2>Hablemos de<br>tu proyecto.</h2>
+  <h2 class="lines"><span class="line"><span>Hablemos de</span></span><span class="line"><span>tu proyecto.</span></span></h2>
   <div><span class="mono">DISPONIBLE PARA PROYECTOS</span><p>Montevideo / Uruguay</p>${contactBtn}</div>
 </section>
 ${foot.replace("</footer>", "</footer>").replace('<footer class="foot mono">', '<footer class="foot mono">')}`.replace("<div class=\"wrap\">", "<div class=\"wrap\">").replace(foot, `</div>${foot}`);
@@ -115,7 +118,7 @@ projects.forEach((p, i) => {
 <meta property="og:title" content="${p.name} — ${p.title}"><meta property="og:description" content="${p.lead}"><meta name="theme-color" content="${brands[p.slug].bg}">
 <link rel="icon" href="../img/${brands[p.slug].iso}.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="${caseFonts}" rel="stylesheet"><link rel="stylesheet" href="../case.css"></head>`;
+<link href="${caseFonts}" rel="stylesheet"><link rel="stylesheet" href="../case.css"><link rel="stylesheet" href="../motion.css"><script>document.documentElement.classList.add("js")</script></head>`;
   writeFileSync(OUT + `proyectos/${p.slug}.html`, casePage(p, next, h, p.type.name));
 });
 

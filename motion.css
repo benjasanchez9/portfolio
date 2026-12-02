@@ -1,0 +1,103 @@
+/* Motion — B. Portfolio 2026
+   Curvas: --ease-out para entradas, --ease-in-out para revelados en pantalla, linear para marquesinas. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+
+/* Transición entre páginas (navegadores compatibles; el resto navega normal) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:280ms;animation-timing-function:var(--ease-out)}
+
+/* ---------- Revelados al hacer scroll (una sola vez) ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out);transition-delay:var(--d,0ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+.js [data-reveal="clip"]{opacity:1;transform:none;transition:none}
+.js [data-reveal="clip"]>img{clip-path:inset(0 0 100% 0);transition:clip-path 900ms var(--ease-in-out),transform 600ms var(--ease-out);transition-delay:var(--d,0ms)}
+.js [data-reveal="clip"].is-in>img{clip-path:inset(0 0 0 0)}
+
+/* Líneas de titular que suben desde una máscara */
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line>span{display:block}
+.js .lines .line>span{transform:translateY(105%);transition:transform 900ms var(--ease-out);transition-delay:var(--d,0ms)}
+.js .lines.is-in .line>span{transform:none}
+
+/* ---------- Home ---------- */
+.js .hero-collage>div{clip-path:inset(100% 0 0 0);transition:clip-path 1100ms var(--ease-in-out);transition-delay:var(--d,0ms)}
+.js .hero-collage>div img{transform:scale(1.12);transition:transform 1800ms var(--ease-out);transition-delay:var(--d,0ms)}
+.js .hero-collage.is-in>div{clip-path:inset(0 0 0 0)}
+.js .hero-collage.is-in>div img{transform:scale(1)}
+
+.marquee{overflow:hidden;border-bottom:1px solid var(--line-c);padding:18px 0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:inline-flex;gap:40px;animation:marquee 38s linear infinite;will-change:transform}
+.marquee span{font-family:var(--head);font-size:clamp(20px,2.2vw,30px);font-weight:500;color:#cfcec8}
+.marquee span.dot{color:var(--violet)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+.btn{transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+.btn:active,.link:active{transform:scale(.97)}
+.card{transition:transform 400ms var(--ease-out)}
+.card-bar b{transition:transform 300ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-4px)}
+  .card:hover .card-bar b{transform:translateX(6px)}
+  .card .card-bar i{transition:width 300ms var(--ease-out)}
+}
+
+/* ---------- Casos ---------- */
+.cprogress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+@supports (animation-timeline:scroll()){
+  .cprogress{animation:progress linear both;animation-timeline:scroll(root)}
+  @keyframes progress{to{transform:scaleX(1)}}
+}
+.js .cword .ch{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 800ms var(--ease-out),opacity 500ms var(--ease-out);transition-delay:var(--d,0ms)}
+.js .cword{overflow:hidden;padding-bottom:.04em;white-space:nowrap}
+.js .chero.is-in .cword .ch{transform:none;opacity:1}
+.js .ciso{opacity:0;transform:scale(.92) rotate(-8deg);transition:opacity 700ms var(--ease-out),transform 900ms var(--ease-out)}
+.js .chero.is-in .ciso{opacity:1;transform:none}
+.js .chero-media{clip-path:inset(0 0 0 100%);transition:clip-path 1100ms var(--ease-in-out) 150ms}
+.js .chero-media img{transform:scale(1.1);transition:transform 1800ms var(--ease-out) 150ms}
+.js .chero.is-in .chero-media{clip-path:inset(0 0 0 0)}
+.js .chero.is-in .chero-media img{transform:scale(1)}
+
+.cgal figure{cursor:zoom-in}
+.cgal figure img{transition:transform 600ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cgal figure:hover img{transform:scale(1.02)}}
+.cnext b{display:inline-block}
+
+/* Visor de imagen */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.92);display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);opacity:0;pointer-events:none;transition:opacity 250ms var(--ease-out)}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;transform:scale(.96);transition:transform 250ms var(--ease-out);cursor:zoom-out}
+.lb.open img{transform:none}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:760px){.lb{overflow:auto;align-items:flex-start}.lb img{max-width:none;max-height:none;width:220%}}
+
+/* Personalidad del movimiento por marca */
+.b-vanta .chero-media{transition-timing-function:steps(6,end)!important;transition-duration:600ms!important}
+.js .b-vanta .cbig p{clip-path:inset(0 100% 0 0);transition:clip-path 700ms steps(8,end)}
+.js .b-vanta .cbig.is-in p{clip-path:inset(0 0 0 0)}
+.js body.b-noir27 .chero-media{clip-path:none;opacity:0;transition:opacity 1600ms var(--ease-out) 200ms}
+.js body.b-noir27 .chero.is-in .chero-media{opacity:1}
+.js body.b-noir27 .cword .ch{transition-duration:1400ms}
+.js body.b-forma .chero-media{clip-path:inset(100% 0 0 0)}
+.js body.b-forma .chero.is-in .chero-media{clip-path:inset(0 0 0 0)}
+.js body.b-flux .chero-media{clip-path:inset(30% 0 0 0 round 0 0 0 40px);opacity:0;transition:clip-path 1000ms var(--ease-out),opacity 600ms var(--ease-out)}
+.js body.b-flux .chero.is-in .chero-media{clip-path:inset(0 0 0 0 round 0 0 0 40px);opacity:1}
+.js body.b-axis .chero-media{clip-path:none;opacity:0;transform:scale(.97);transition:opacity 600ms var(--ease-out) 200ms,transform 700ms var(--ease-out) 200ms}
+.js body.b-axis .chero.is-in .chero-media{opacity:1;transform:none}
+/* DISTORSIÓN: interferencia breve en el nombre al entrar y al pasar el mouse */
+.b-distorsion .chero.is-in .cword{animation:glitch 900ms steps(2,end) 900ms 1}
+@media (hover:hover) and (pointer:fine){.b-distorsion .cword:hover{animation:glitch 500ms steps(2,end) 1}}
+@keyframes glitch{0%,100%{transform:none;text-shadow:none}20%{transform:translateX(-4px);text-shadow:4px 0 #E34E9A,-4px 0 #E8FB3C}40%{transform:translateX(3px) skewX(-6deg);text-shadow:-3px 0 #E34E9A}60%{transform:translateX(-2px);text-shadow:2px 0 #E8FB3C}80%{transform:none;text-shadow:-2px 0 #E34E9A}}
+.b-distorsion .cbig::after{animation:band 14s linear infinite}
+@keyframes band{to{transform:translateX(-30%)}}
+
+/* ---------- Movimiento reducido: sin desplazamientos, solo opacidad ---------- */
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .js [data-reveal],.js [data-reveal="clip"]>img,.js .hero-collage>div,.js .chero-media,.js .ciso,.js .cword .ch,.js .lines .line>span{transform:none!important;clip-path:none!important;transition:opacity 400ms ease!important}
+  .js .hero-collage>div img,.js .chero-media img{transform:none!important}
+  .marquee-track,.b-distorsion .cbig::after,.cprogress{animation:none!important}
+  .b-distorsion .chero.is-in .cword,.b-distorsion .cword:hover{animation:none}
+  .js .b-vanta .cbig p{clip-path:none;transition:none}
+  .card,.card:hover,.card-bar b{transform:none!important}
+}

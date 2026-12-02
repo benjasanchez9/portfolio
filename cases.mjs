@@ -66,9 +66,10 @@ export function casePage(p, next, head, typeName) {
   const vars = `--bg:${b.bg};--fg:${b.fg};--acc:${b.acc};--alt:${b.alt};--light:${b.light};--dark:${b.dark};--bf:${b.font};--bw:${b.w};--bt:${b.upper ? "uppercase" : "none"};--r:${b.radius}`;
   const im = (n, alt, lazy = true) => `<img src="../img/${n}.webp" alt="${alt}"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
   const gal = b.gallery
-    .map((row) => `<div class="cg cg${row.length}">${row.map((n) => `<figure>${im(n, `${p.name} — ${n.split("-").slice(1).join(" ")}`)}</figure>`).join("")}</div>`)
+    .map((row) => `<div class="cg cg${row.length}">${row.map((n) => `<figure data-reveal="clip">${im(n, `${p.name} — ${n.split("-").slice(1).join(" ")}`)}</figure>`).join("")}</div>`)
     .join("");
   return `${head}<body class="case b-${p.slug}" style="${vars}">
+<div class="cprogress" aria-hidden="true"></div>
 <header class="cbar"><a href="../" class="cback">B.</a><span class="cmono">WORK / ${p.num} — ${p.name}</span><a href="../#proyectos" class="cmono clink">Todos los proyectos</a></header>
 
 <section class="chero">
@@ -80,13 +81,13 @@ export function casePage(p, next, head, typeName) {
   <div class="chero-media fit-${b.heroFit}">${im(b.heroImg, p.name, false).replace("<img", `<img style="object-position:${b.heroPos || "center"}"`)}</div>
 </section>
 
-<section class="cintro">
+<section class="cintro" data-stagger="90">
   <span class="cmono">${p.category} · Proyecto conceptual · 2026</span>
   <h2 class="cdisplay">${p.title}</h2>
   <p>${p.lead}</p>
 </section>
 
-<section class="cinfo">
+<section class="cinfo" data-stagger="80">
   <div class="ci"><span class="cmono">Ficha / 2026</span><p>Proyecto conceptual · Sin cliente real<br>${p.disciplines}</p></div>
   <div class="ci"><span class="cmono">Desafío</span><p>${p.challenge}</p></div>
   <div class="ci"><span class="cmono">Propuesta</span><p>${p.proposal}</p></div>
@@ -96,14 +97,14 @@ export function casePage(p, next, head, typeName) {
 <section class="cbig"><p class="cdisplay">${b.big[0]}<br><span>${b.big[1]}</span></p></section>
 
 <section class="cid">
-  <div class="cid-mark"><img src="../img/${b.isoLight}.png" alt=""><p>${p.mark}</p></div>
-  <div class="cid-side">
+  <div class="cid-mark" data-reveal><img src="../img/${b.isoLight}.png" alt=""><p>${p.mark}</p></div>
+  <div class="cid-side" data-reveal style="--d:120ms">
     <div class="cpal">${[b.bg, b.fg, b.acc, b.alt].map((c) => `<div style="background:${c}"><span>${c}</span></div>`).join("")}</div>
     <div class="ctype"><span class="cdisplay">Aa Bb Cc 0123</span><span class="cmono">${typeName}</span></div>
   </div>
 </section>
 
-<section class="cdec">
+<section class="cdec" data-stagger="120">
   <div><span class="cmono">Decisiones de diseño</span><ol>${p.decisions.map((d, k) => `<li><span class="cmono">0${k + 1}</span>${d}</li>`).join("")}</ol></div>
   <div class="cdec-r">
     ${p.flow ? `<span class="cmono">Recorrido principal</span><div class="cflow">${p.flow.map((f, k) => `<div><span class="cmono">0${k + 1}</span>${f}</div>`).join("")}</div>` : ""}
@@ -113,11 +114,12 @@ export function casePage(p, next, head, typeName) {
 
 <section class="cgal">${gal}</section>
 
-<section class="cslog">${b.slogans.map((s) => `<p class="cdisplay">${s}</p>`).join("")}</section>
+<section class="cslog" data-stagger="110">${b.slogans.map((s) => `<p class="cdisplay">${s}</p>`).join("")}</section>
 
-<section class="cres"><span class="cmono">Resultado / estado real</span><p>${p.result}</p><span class="cmono cnote">${p.note} · Exploración con asistencia de IA</span></section>
+<section class="cres" data-reveal><span class="cmono">Resultado / estado real</span><p>${p.result}</p><span class="cmono cnote">${p.note} · Exploración con asistencia de IA</span></section>
 
 <a class="cnext" href="${next.slug}.html"><span class="cmono">Siguiente proyecto</span><b>${next.name} →</b></a>
 <footer class="cfoot cmono"><a href="../">B. / Portfolio 2026</a><span>Diseño gráfico + UX/UI · Montevideo</span></footer>
+<script src="../motion.js" defer></script>
 </body></html>`;
 }

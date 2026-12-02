@@ -170,3 +170,5 @@ body.b-distorsion{--bigbg:#E8FB3C;--bigfg:#261B43}
 .b-distorsion .cnext b{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cnext b{transition:none}}
+@media(max-width:860px){.b-flux .chero-media img,.b-axis .chero-media img{object-fit:contain}}
+.cbig{overflow:hidden}
